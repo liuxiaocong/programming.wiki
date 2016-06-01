@@ -39,3 +39,17 @@ getFragmentManager().beginTransaction()
                 .replace(R.id.youtube_player_fragment_container, mYouTubePlayerFragment)
                 .commit();
 ~~~~
+
+######3 多个fragment下有youtube视频，后加载的黑屏：
+每次fragment不可见时，需要从activity remove掉，之后再重新加载回来，同时重新initialize一下youtube播放器
+~~~~
+if(mGuestVideoPlayContainer.getVisibility() == View.VISIBLE) {
+     try {
+         getFragmentManager().beginTransaction()
+               .remove(mFragmentGoLiveYoutubePlay)
+               .commit();
+          } catch (Exception e) {
+            }
+      mGuestVideoPlayContainer.setVisibility(View.GONE);
+}
+~~~~
