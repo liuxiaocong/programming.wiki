@@ -13,9 +13,7 @@ android youtube sdk应该是我用过所有sdk中最多坑的了，包括出错�
 
 如果不在意那20m，用第二种方法比较好，我自己项目的是用第一种方法实现的，下面来说说遇到的坑和解决方法：
 
-######1 
-
-######2 调试时正常，编译出来无法用：
+######1 调试时正常，编译出来无法用：
 这时候需要设置你的proguard，因为youtube sdk是反向寻找youtube app里面一些类来实现播放，具体proguard代码为：
 ~~~~
 -keep class com.google.android.youtube.** { *; }
@@ -23,4 +21,21 @@ android youtube sdk应该是我用过所有sdk中最多坑的了，包括出错�
 -keepattributes *Annotation* # Needed by google-api-client
 -keepattributes Signature # Needed by google-api-client
 -keepattributes EnclosingMethod
+~~~~
+
+######2 官方fragment demo在6.0手机下无法使用：
+需要把以下fragment加载代码
+~~~~
+<fragment
+      android:name="com.google.android.youtube.player.YouTubePlayerFragment"
+      android:id="@+id/youtube_fragment"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"/>
+~~~~
+换成
+~~~~
+mYouTubePlayerFragment = new YouTubePlayerFragment();
+getFragmentManager().beginTransaction()
+                .replace(R.id.youtube_player_fragment_container, mYouTubePlayerFragment)
+                .commit();
 ~~~~
