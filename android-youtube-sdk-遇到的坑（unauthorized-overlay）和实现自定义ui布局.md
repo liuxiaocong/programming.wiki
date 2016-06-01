@@ -58,6 +58,8 @@ if(mGuestVideoPlayContainer.getVisibility() == View.VISIBLE) {
 ######4 照个官方教程弄，最后search功能无法使用
 这是一个大坑，虽然是android sdk去调用，但是key需要用browser的key：
 <br />
-<img src="https://github.com/liuxiaocong/programming/blob/master/2.4.png" width="450"/>
+<img src="https://github.com/liuxiaocong/programming/blob/master/2.4.png" width="600"/>
 <br />
 用下面android的是不行的
+
+######5 最后说下unauthorized overlay的问题，也是大家最常遇到和想解决的
