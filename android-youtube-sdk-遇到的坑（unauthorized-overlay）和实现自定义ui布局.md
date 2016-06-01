@@ -52,4 +52,12 @@ if(mGuestVideoPlayContainer.getVisibility() == View.VISIBLE) {
             }
       mGuestVideoPlayContainer.setVisibility(View.GONE);
 }
+顺便说一声， mYouTubePlayerFragment.initialize(key,...)传递的key没有什么意义，不要为空就行了。
 ~~~~
+
+######4 照个官方教程弄，最后search功能无法使用
+这是一个大坑，虽然是android sdk去调用，但是key需要用browser的key：
+<br />
+<img src="https://github.com/liuxiaocong/programming/blob/master/2.2.png" width="450"/>
+<br />
+用下面android的是不行的
