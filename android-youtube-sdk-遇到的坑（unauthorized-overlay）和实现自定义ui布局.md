@@ -62,4 +62,37 @@ if(mGuestVideoPlayContainer.getVisibility() == View.VISIBLE) {
 <br />
 用下面android的是不行的
 
-######5 最后说下unauthorized overlay的问题，也是大家最常遇到和想解决的
+######5 CHROMELESS model下隐藏progress bar
+需要自己在onBuffering时进行progress bar的隐藏，先通过ViewGroup ytView = (ViewGroup) mYouTubePlayerFragment.getView();取得fragment的根节点，然后遍历寻取progressBar进行隐藏：
+~~~~
+ private ProgressBar findProgressBar(View view) {
+        if (view instanceof ProgressBar) {
+            return (ProgressBar) view;
+        } else if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                ProgressBar res = findProgressBar(viewGroup.getChildAt(i));
+                if (res != null) return res;
+            }
+        }
+        return null;
+    }
+ @Override
+        public void onBuffering(boolean b) {
+            ViewGroup ytView = (ViewGroup) mYouTubePlayerFragment.getView();
+            ProgressBar progressBar;
+            try {
+                ViewGroup child1 = (ViewGroup) ytView.getChildAt(0);
+                ViewGroup child2 = (ViewGroup) child1.getChildAt(3);
+                progressBar = (ProgressBar) child2.getChildAt(2);
+            } catch (Throwable t) {
+                progressBar = findProgressBar(ytView);
+            }
+
+            int visibility = b ? View.VISIBLE : View.INVISIBLE;
+            if (progressBar != null) {
+                progressBar.setVisibility(visibility);
+            }
+        }
+~~~~
+######6 最后说下unauthorized overlay的问题，也是大家最常遇到和想解决的
