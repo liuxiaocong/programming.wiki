@@ -96,3 +96,45 @@
         }
         return ret;
     }
+
+## Distribute Candies
+        public class Solution {
+        public int distributeCandies(int[] candies) {
+            if(candies.length == 0)
+            {
+                return 0;
+            }
+            Arrays.sort(candies);
+            int ret = 1;
+            int targetSize = candies.length/2;
+            int lastSisterLog = candies[0];
+            int kind = 1;
+            int sisterCount = 1;
+            int brotherCount = 0;
+            for(int i=1;i<candies.length;i++)
+            {
+                if(sisterCount == targetSize)
+                {
+                    return kind;
+                }else if(brotherCount == targetSize)
+                {
+                    if(lastSisterLog!=candies[i])
+                    {
+                        kind++;
+                    }
+                    lastSisterLog = candies[i];
+                    sisterCount++;
+                }else{
+                    if(lastSisterLog!=candies[i])
+                    {
+                        kind++;
+                        lastSisterLog = candies[i];
+                        sisterCount++;
+                    }else{
+                        brotherCount++;
+                    }
+                }
+            }
+            return kind;
+        }
+    }
