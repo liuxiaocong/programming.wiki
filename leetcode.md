@@ -1,4 +1,5 @@
 *Hamming Distance*
+<List>
 <pre>
     public class Solution {
         public int hammingDistance(int x, int y) {
@@ -47,3 +48,4 @@ public class Solution {
     }
 }
 </pre>
+</list>
