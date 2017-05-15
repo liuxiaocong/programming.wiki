@@ -1,5 +1,5 @@
 ## Hamming Distance
-`Hamming Distance
+
     public class Solution {
         public int hammingDistance(int x, int y) {
             String a = Integer.toBinaryString(x);
@@ -27,4 +27,21 @@
             return ret;
 
         }
-    }`
+    }
+
+public class Solution {
+    public int hammingDistance(int x, int y) {
+        String a = Integer.toBinaryString(x);
+        String b = Integer.toBinaryString(y);
+        int maxLength = Math.max(a.length(),b.length());
+        int ret = 0;
+        for(int i=0;i<32;i++)
+        {
+            if(((x & 1<<i) ^ (y & 1<<i)) != 0){
+                ret ++;
+            }
+        }
+        return ret;
+        
+    }
+}
