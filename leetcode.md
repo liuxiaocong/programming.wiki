@@ -44,3 +44,29 @@
 
         }
     }
+
+## Array Partition I
+    public class Solution {
+        public int arrayPairSum(int[] nums) {
+            int sum = 0;
+            int[] pool = new int[20001];
+            for (int i = 0; i < nums.length; i++) {
+                pool[nums[i] + 10000] += 1;
+            }
+            Integer pending = null;
+            for (int j = 0; j < pool.length; j++) {
+                int count = pool[j];
+                while (count > 0) {
+                    if (pending == null) {
+                        pending = j - 10000;
+                        ;
+                    } else {
+                        sum += pending;
+                        pending = null;
+                    }
+                    count--;
+                }
+            }
+            return sum;
+        }
+    }
