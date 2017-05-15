@@ -1,4 +1,5 @@
 ****Hamming Distance****
+<pre>
     public class Solution {
         public int hammingDistance(int x, int y) {
             String a = Integer.toBinaryString(x);
@@ -27,3 +28,4 @@
 
         }
     }
+</pre>
