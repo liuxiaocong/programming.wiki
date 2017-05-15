@@ -70,3 +70,29 @@
             return sum;
         }
     }
+## Reshape the Matrix
+    public int[][] matrixReshape(int[][] nums, int r, int c) {
+        int w = nums.length;
+        int[][] ret = new int[r][c];
+        int point = 0;
+        if(w>0)
+        {
+            int h = nums[0].length;
+            if(w*h!=r*c)
+            {
+                return nums;
+            }
+            for(int i=0;i<nums.length;i++)
+            {
+                for(int j=0;j<nums[i].length;j++)
+                {
+                    int target = nums[i][j];
+                    int targetR = point/c;
+                    int targetC = point%c;
+                    ret[targetR][targetC] = target;
+                    point++;
+                }
+            }
+        }
+        return ret;
+    }
