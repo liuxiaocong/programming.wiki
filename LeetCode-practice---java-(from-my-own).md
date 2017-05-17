@@ -141,13 +141,19 @@
 ## Number Complement
 ### Given a positive integer, output its complement number. The complement strategy is to flip the bits of its binary representation.
 
+    /**
+     * Integer.toBinaryString(30) + "|" + Integer.toBinaryString(31) + ":" + (~num & mask)
+     * 11110|11111:1
+     * @param
+     * @return
+     */
     public class Solution {
-    public int findComplement(int num) {
-         int mask = 1;
-         while (mask < num) 
-         {
-             mask = (mask << 1) | 1;
-         }
-         return ~num & mask;
+        public int findComplement(int num) {
+            int mask = 1;
+            while (mask < num)
+            {
+                mask = (mask << 1) | 1;
+            }
+            return ~num & mask;
+        }
     }
-}
