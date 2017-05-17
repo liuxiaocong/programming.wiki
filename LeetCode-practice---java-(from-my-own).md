@@ -231,3 +231,36 @@
         }
     }
 
+    public class Solution {
+        public String reverseWords(String s) {
+            boolean lastIsBlank = false;
+            String pendingStr = "";
+            String ret = "";
+            if(s == null || s == "")
+            {
+                return s;
+            }
+            for(int i = s.length()-1; i>=0;i--)
+            {
+                String iStr = Character.toString(s.charAt(i));
+                if(iStr.equals(" ")){
+                    if(lastIsBlank)
+                    {
+                        ret = " " + ret;
+                    }else{
+                        ret = " " + pendingStr + ret;
+                        pendingStr = "";
+                    }
+                    lastIsBlank = true;
+                }else{
+                    pendingStr = pendingStr + iStr;
+                    lastIsBlank = false;
+                }
+            }
+            if(ret.length()!=s.length()){
+                ret = pendingStr + ret;
+            }
+            return ret;
+        }
+    }
+
