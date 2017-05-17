@@ -157,3 +157,39 @@
             return ~num & mask;
         }
     }
+## Reverse Words in a String III
+### Given a string, you need to reverse the order of characters in each word within a sentence while still preserving whitespace and initial word order.
+    public class Solution {
+        public String reverseWords(String s) {
+            int lastPos = 0;
+            boolean lastIsBlank = false;
+            String ret = "";
+            if(s == null || s == "")
+            {
+                return s;
+            }
+            for(int i = 0; i< s.length();i++)
+            {
+                if(Character.toString(s.charAt(i)).equals(" ")){
+                    if(lastIsBlank)
+                    {
+                        ret = ret + " ";
+                    }else{
+                        String target = s.substring(lastPos,i);
+                        target = new StringBuilder(target).reverse().toString();
+                        ret = ret + target + " ";
+                    }
+                    lastIsBlank = true;
+                    lastPos = i+1;
+                }else{
+                    lastIsBlank = false;
+                }
+            }
+            if(ret.length()!=s.length()){
+                String target = s.substring(lastPos,s.length());
+                target = new StringBuilder(target).reverse().toString();
+                ret = ret + target;
+            }
+            return ret;
+        }
+    }
