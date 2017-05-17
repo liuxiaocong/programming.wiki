@@ -193,3 +193,41 @@
             return ret;
         }
     }
+    public class Solution {
+        public String reverseWords(String s) {
+            int lastPos = 0;
+            boolean lastIsBlank = false;
+            Stack<String> st=new Stack<String>();
+            String ret = "";
+            if(s == null || s == "")
+            {
+                return s;
+            }
+            for(int i = 0; i< s.length();i++)
+            {
+                if(Character.toString(s.charAt(i)).equals(" ")){
+                    if(lastIsBlank)
+                    {
+                        ret = ret + " ";
+                    }else{
+                        while(!st.isEmpty()){
+                            ret = ret + st.pop();
+                        }
+                        ret = ret + " ";
+                    }
+                    lastIsBlank = true;
+                    lastPos = i+1;
+                }else{
+                    st.push(Character.toString(s.charAt(i)));
+                    lastIsBlank = false;
+                }
+            }
+            if(ret.length()!=s.length()){
+                String target = s.substring(lastPos,s.length());
+                target = new StringBuilder(target).reverse().toString();
+                ret = ret + target;
+            }
+            return ret;
+        }
+    }
+
