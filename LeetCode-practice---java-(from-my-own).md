@@ -263,4 +263,64 @@
             return ret;
         }
     }
+## Keyboard Row
+### Given a List of words, return the words that can be typed using letters of alphabet on only one row's of American keyboard like the image below.
+    public class Solution {
+        public String[] findWords(String[] words) {
+            ArrayList<String> ret = new ArrayList();
+            for (int i = 0; i < words.length; i++) {
+                String str = words[i];
+                if (isContain(str)) {
+                    ret.add(str);
+                }
+            }
+            return ret.toArray(new String[0]);
+        }
 
+        public boolean isContain(String str) {
+            int count = 0;
+            int targetRow = -1;
+            boolean add = false;
+            char[] firstRow = new char[]{'a', 'A', 's', 'S', 'd', 'D', 'f', 'F', 'g', 'G', 'h', 'H', 'j', 'J', 'k', 'K', 'l', 'L'};
+            char[] secondRow = new char[]{'q', 'Q', 'w', 'W', 'e', 'E', 'r', 'R', 't', 'T', 'Y', 'y', 'u', 'U', 'i', 'I', 'o', 'O', 'p', 'P'};
+            char[] thirdRow = new char[]{'Z', 'z', 'X', 'x', 'C', 'c', 'V', 'v', 'B', 'b', 'N', 'n', 'M', 'm'};
+            for (int j = 0; j < str.length(); j++) {
+                if (contain(firstRow, str.charAt(j))) {
+                    if (targetRow == -1 || targetRow == 1) {
+                        targetRow = 1;
+                        count++;
+                    } else {
+                        return false;
+                    }
+                } else if (contain(secondRow, str.charAt(j))) {
+                    if (targetRow == -1 || targetRow == 2) {
+                        targetRow = 2;
+                        count++;
+                    } else {
+                        return false;
+                    }
+                } else if (contain(thirdRow, str.charAt(j))) {
+                    if (targetRow == -1 || targetRow == 3) {
+                        targetRow = 3;
+                        count++;
+                    } else {
+                        return false;
+                    }
+                }
+            }
+            if (count == str.length()) {
+                return true;
+            } else {
+                return false;
+            }
+
+        }
+
+        public boolean contain(char[] row, char c) {
+            for (char ca : row) {
+                if (ca == c) return true;
+            }
+            return false;
+        }
+
+    }
