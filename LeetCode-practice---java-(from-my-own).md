@@ -324,3 +324,39 @@
         }
 
     }
+    public class Solution {
+        public List<String> fizzBuzz(int n) {
+            ArrayList<String> ret = new ArrayList();
+            int target3 = 3;
+            int target5 = 5;
+            for(int i = 1;i<=n;i++)
+            {
+                boolean mut3 = false;
+                boolean mut5 = false;
+                if(i == target3)
+                {
+                    mut3 = true;
+                    target3 = target3+3;
+                }
+                if(i == target5)
+                {
+                    mut5 = true;
+                    target5 = target5+5;
+                }
+                if(mut3 && mut5)
+                {
+                    ret.add("FizzBuzz");
+                }else if(mut3)
+                {
+                    ret.add("Fizz");
+                }else if(mut5)
+                {
+                    ret.add("Buzz");
+                }else
+                {
+                    ret.add(i+"");
+                }
+            }
+            return ret;
+        }
+    }
