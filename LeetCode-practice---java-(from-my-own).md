@@ -360,3 +360,37 @@
             return ret;
         }
     }
+
+## Next Greater Element I
+### You are given two arrays (without duplicates) nums1 and nums2 where nums1’s elements are subset of nums2. Find all the next greater numbers for nums1's elements in the corresponding places of nums2.
+
+### The Next Greater Number of a number x in nums1 is the first greater number to its right in nums2. If it does not exist, output -1 for this number.
+    public class Solution {
+        public int[] nextGreaterElement(int[] findNums, int[] nums) {
+            Map<Integer,Integer> vToPMap = new HashMap();
+            Map<Integer,Integer> pToVMap = new HashMap();
+            for(int i = 0;i<nums.length;i++)
+            {
+                vToPMap.put(nums[i],i);
+                pToVMap.put(i,nums[i]);
+            }
+            for(int j = 0;j<findNums.length;j++)
+            {
+                int p = vToPMap.get(findNums[j]);
+                int targetValue = -1;
+                if(p>=0)
+                {
+                    while(p+1<nums.length)
+                    {
+                        if(pToVMap.containsKey(p+1) && pToVMap.get(p+1)>findNums[j]){
+                            targetValue = pToVMap.get(p+1);
+                            break;
+                        }
+                        p++;
+                    }
+                }
+                findNums[j] = targetValue;
+            }
+            return findNums;
+        }
+    }
