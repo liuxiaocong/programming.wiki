@@ -394,3 +394,69 @@
             return findNums;
         }
     }
+
+## Island Perimeter
+### You are given a map in form of a two-dimensional integer grid where 1 represents land and 0 represents water. Grid cells are connected horizontally/vertically (not diagonally). The grid is completely surrounded by water, and there is exactly one island (i.e., one or more connected land cells). The island doesn't have "lakes" (water inside that isn't connected to the water around the island). One cell is a square with side length 1. The grid is rectangular, width and height don't exceed 100. Determine the perimeter of the island.
+
+    public class Solution {
+        public int islandPerimeter(int[][] grid) {
+            int publicLines = 0;
+            int step = 0;
+            for(int i = 0;i<grid.length;i++){
+                for(int j = 0;j<grid[i].length;j++)
+                {
+                    if(grid[i][j] == 1)
+                    {
+                        int pline = findPublicLines(grid,i,j);
+                        step = step + (4-pline);
+                        publicLines = publicLines + pline;
+                    }
+                }
+            }
+            return step;
+        }
+
+        int findPublicLines(int[][] grid,int i,int j)
+        {
+            int ret = 0;
+            int leftItemI = i - 1;
+            int leftItemJ = j;
+            if(leftItemI>=0)
+            {
+                if(grid[leftItemI][leftItemJ] == 1)
+                {
+                    ret++;
+                }
+            }
+            int rightItemI = i + 1;
+            int rightItemJ = j;
+            if(rightItemI<grid.length)
+            {
+                if(grid[rightItemI][rightItemJ] == 1)
+                {
+                    ret++;
+                }
+            }
+
+            int topItemI = i;
+            int topItemJ = j + 1;
+            if(topItemJ<grid[i].length)
+            {
+                if(grid[topItemI][topItemJ] == 1)
+                {
+                    ret++;
+                }
+            }
+
+            int bottomItemI = i;
+            int bottomItemJ = j - 1;
+            if(bottomItemJ>=0)
+            {
+                if(grid[bottomItemI][bottomItemJ] == 1)
+                {
+                    ret++;
+                }
+            }
+            return ret;
+        }
+    }
