@@ -504,3 +504,29 @@
             return ret;
         }
     }
+
+## Longest Uncommon Subsequence I
+   Given a group of two strings, you need to find the longest uncommon subsequence of this group of two strings. The longest uncommon subsequence is defined as the longest subsequence of one of these strings and this subsequence should not be any subsequence of the other strings.
+   
+     public class Solution {
+        public int findLUSlength(String a, String b) {
+            //return a.equals(b) ? -1 : Math.max(a.length(), b.length());
+            int ret = -1;
+            if(a.length()!=b.length()){
+                return Math.max(a.length(),b.length());
+            }
+            for(int i = 0;i<a.length();i++){
+                for(int j = i+1;j<=a.length();j++){
+                    String str = a.substring(i,j);
+                    if(!b.contains(str) && str.length()>ret){
+                        ret = str.length();
+                    }
+                }
+            }
+            if(ret == a.length() && ret < b.length())
+            {
+                ret = b.length();
+            }
+            return ret;
+        }
+    }
