@@ -534,16 +534,16 @@
 ## Average of Levels in Binary Tree
 
    /**
-   * Definition for a binary tree node.
-   * public class TreeNode {
-   *     int val;
-   *     TreeNode left;
-   *     TreeNode right;
-   *     TreeNode(int x) { val = x; }
-   * }
-   */
+   Definition for a binary tree node.
+   public class TreeNode {
+        int val;
+        TreeNode left;
+        TreeNode right;
+        TreeNode(int x) { val = x; }
+    }
+   **/
     public class Solution {
-    public List<Double> averageOfLevels(TreeNode root) {
+     public List<Double> averageOfLevels(TreeNode root) {
         List<Double> ret = new ArrayList();
         List<TreeNode> nodeList = new ArrayList();
         nodeList.add(root);
@@ -582,10 +582,10 @@
             nodeList.addAll(newNodeList);
         }
         return ret;
-    }
+     }
     
-    private Double[] getTotalValueAndCount(TreeNode node)
-    {
+     private Double[] getTotalValueAndCount(TreeNode node)
+     {
         Double count = 0.0;
         Double total = 0.0;
         if(node.left!=null)
@@ -599,5 +599,5 @@
             total = total + node.right.val;
         }
         return new Double[]{total,count};
-    }
+      }
     }
