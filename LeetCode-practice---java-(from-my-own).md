@@ -530,3 +530,74 @@
             return ret;
         }
     }
+
+## Average of Levels in Binary Tree
+
+   /**
+   * Definition for a binary tree node.
+   * public class TreeNode {
+   *     int val;
+   *     TreeNode left;
+   *     TreeNode right;
+   *     TreeNode(int x) { val = x; }
+   * }
+   */
+    public class Solution {
+    public List<Double> averageOfLevels(TreeNode root) {
+        List<Double> ret = new ArrayList();
+        List<TreeNode> nodeList = new ArrayList();
+        nodeList.add(root);
+        ret.add(1.0 * root.val);
+        while(nodeList.size()!=0)
+        {
+            Double count = 0.0;
+            Double total = 0.0;
+            List<TreeNode> newNodeList = new ArrayList();
+            for(int i=0;i<nodeList.size();i++)
+            {
+                TreeNode node = nodeList.get(i);
+                Double[] nodeRet = getTotalValueAndCount(node);
+                Double retCount = nodeRet[1];
+                Double retTotal = nodeRet[0];
+                if(retCount>0)
+                {
+                    count+=retCount;
+                    total+=retTotal;
+                }
+                if(node.left!=null)
+                {
+                    newNodeList.add(node.left);
+                }
+                if(node.right!=null)
+                {
+                    newNodeList.add(node.right);
+                }
+            }
+            if(count>0.0)
+            {
+                Double val = total/count;
+                ret.add(val);
+            }
+            nodeList.clear();
+            nodeList.addAll(newNodeList);
+        }
+        return ret;
+    }
+    
+    private Double[] getTotalValueAndCount(TreeNode node)
+    {
+        Double count = 0.0;
+        Double total = 0.0;
+        if(node.left!=null)
+        {
+            count++;
+            total = total + node.left.val;
+        }
+        if(node.right!=null)
+        {
+            count++;
+            total = total + node.right.val;
+        }
+        return new Double[]{total,count};
+    }
+    }
