@@ -533,15 +533,14 @@
 
 ## Average of Levels in Binary Tree
 
-   /**
-   Definition for a binary tree node.
-   public class TreeNode {
+    Definition for a binary tree node.
+    public class TreeNode {
         int val;
         TreeNode left;
         TreeNode right;
         TreeNode(int x) { val = x; }
     }
-   **/
+  
     public class Solution {
      public List<Double> averageOfLevels(TreeNode root) {
         List<Double> ret = new ArrayList();
