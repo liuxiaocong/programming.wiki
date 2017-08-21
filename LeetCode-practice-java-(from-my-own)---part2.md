@@ -181,3 +181,38 @@
           nums[insertPos++] = 0;
        }
     }
+
+## Two Sum IV - Input is a BST
+   
+    Given a Binary Search Tree and a target number, return true if there exist two elements in the BST such that their sum is equal to the given target.
+     
+     static class Solution {
+        public boolean findTarget(TreeNode root, int k) {
+            if (root == null) {
+                return false;
+            }
+            return findTarget(root, root, k);
+        }
+
+        private boolean findTarget(TreeNode usedTree, TreeNode root, int k) {
+            if (root == null || usedTree == null) {
+                return false;
+            }
+            if (findTargetValue(usedTree, root, k)) {
+                return true;
+            } else {
+                return findTarget(usedTree.left, root, k) || findTarget(usedTree.right, root, k);
+            }
+        }
+
+        private boolean findTargetValue(TreeNode usedTree, TreeNode root, int k) {
+            if (root == null || usedTree == null) {
+                return false;
+            }
+            int target = k - usedTree.val;
+            if (root.val == target && root != usedTree) {
+                return true;
+            }
+            return findTargetValue(usedTree, root.left, k) || findTargetValue(usedTree, root.right, k);
+        }
+    }
